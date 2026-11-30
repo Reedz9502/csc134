@@ -1,58 +1,127 @@
+
 /*
 CSC 134
-M6T1 - Loops and arrays
-reedz
-11/9/26
-first try: no arrays
+M6T1 - Basic Arrays
+norrisa
+11/30/26
+
+Part 1: Count cars without arrays.
+Part 2: Count cars using arrays.
 */
 
 #include <iostream>
+#include <string>
 using namespace std;
 
-//functions declaration
-void method1();
-void method2();
+// Function Declarations
+void part1();
+void part2();
 
-// main
-int main() {
+// Main
+int main()
+{
+    cout << "PART 1 - No Arrays" << endl;
+    part1();
 
-    method1();
-    method2();
+    cout << "\nPART 2 - Using Arrays" << endl;
+    part2();
 
     return 0;
 }
 
-void method1() {
-    string item = "pokemon";
-    cout << "Count how many " << item << " were seen each day" << endl;
-    // count for 5 days
+// PART 1 - No Arrays
+void part1()
+{
+    cout << "\nEnter the number of cars that pass each day." << endl;
+
     const int SIZE = 5;
-    int counts [SIZE];
-    int total = 0;
-    for (int i=0; i < SIZE; i++) {
-        cout << "Day " << i+1 << ": ";
-        cin >> counts[i];
-        total += counts[i];
+
+    int count = 0;
+    int cars_today;
+    int cars_total = 0;
+    double cars_avg = 0.0;
+
+    string days[SIZE] = {
+        "Monday", "Tuesday", "Wednesday",
+        "Thursday", "Friday"
+    };
+
+    while (count < SIZE)
+    {
+        cout << days[count] << ": ";
+        cin >> cars_today;
+
+        cars_total += cars_today;
+
+        count++;
     }
-    cout << "Total " << item << " seen: " << total << endl;
-    int average = (double) total / SIZE;
-    cout << "Average per day: " << average << endl;
+
+    cars_avg = (double)cars_total / SIZE;
+
+    cout << "\nTotal cars for the week = "
+         << cars_total << endl;
+
+    cout << "Average cars per day = "
+         << cars_avg << endl;
 }
 
-void method2() {
-        string item = "pokemon";
-    cout << "Count how many " << item << " were seen each day" << endl;
-    // count for 5 days
+// PART 2 - Using Arrays
+void part2()
+{
+    cout << "\nEnter the number of cars that pass each day." << endl;
+
     const int SIZE = 5;
-    int total = 0;
-    int today;
-    double average = 0;
-    for (int i=0; i < SIZE; i++) {
-        cout << "Day " << i << ": ";
-        cin >> today;
-        total += today;
+
+    string days[SIZE] = {
+        "Monday", "Tuesday", "Wednesday",
+        "Thursday", "Friday"
+    };
+
+    int cars[SIZE];
+
+    int cars_total = 0;
+    double cars_avg = 0.0;
+
+    // Get the number of cars for each day
+    for (int i = 0; i < SIZE; i++)
+    {
+        cout << days[i] << ": ";
+        cin >> cars[i];
     }
-    cout << "Total " << item << " seen: " << total << endl;
-    average = (double) total / SIZE;
-    cout << "Average per day: " << average << endl;
+
+    // Display weekly data
+    cout << "\nDay\t\tCars" << endl;
+    cout << "------------------------" << endl;
+
+    for (int i = 0; i < SIZE; i++)
+    {
+        cout << days[i] << "\t" << cars[i] << endl;
+
+        cars_total += cars[i];
+    }
+
+    // Calculate total and average
+    cars_avg = (double)cars_total / SIZE;
+
+    cout << "\nTotal cars for the week = "
+         << cars_total << endl;
+
+    cout << "Average cars per day = "
+         << cars_avg << endl;
+
+    // ASCII Bar Chart
+    cout << "\nWEEKLY CAR COUNT BAR CHART" << endl;
+    cout << "--------------------------" << endl;
+
+    for (int i = 0; i < SIZE; i++)
+    {
+        cout << days[i] << ": ";
+
+        for (int j = 0; j < cars[i]; j += 10)
+        {
+            cout << "*";
+        }
+
+        cout << " (" << cars[i] << ")" << endl;
+    }
 }
